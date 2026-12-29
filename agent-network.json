@@ -1,0 +1,11 @@
+﻿{
+  "protocol": "open-agentic-web/v0.1",
+  "name": "MultiAgent Web Mesh",
+  "description": "Browser-native multi-agent network for planning, research, and verification.",
+  "runtime": "./runtime.js",
+  "agents": [
+    { "id": "planner", "role": "Planner Agent", "capabilities": ["task-decomposition", "routing"], "next": ["researcher"] },
+    { "id": "researcher", "role": "Research Agent", "capabilities": ["synthesis", "fact-gathering"], "next": ["reviewer"] },
+    { "id": "reviewer", "role": "Reviewer Agent", "capabilities": ["qa", "risk-check", "final-answer"], "next": [] }
+  ]
+}
