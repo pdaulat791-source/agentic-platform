@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Multi-Agent Web Platform</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 820px; margin: 40px auto; padding: 20px; }
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 860px; margin: 36px auto; padding: 20px; }
     h1 { margin-bottom: 6px; }
     p.sub { color: #94a3b8; margin-top: 0; }
     textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 15px; box-sizing: border-box; }
     button { margin-top: 12px; width: 100%; padding: 12px; border: none; border-radius: 8px; background: #38bdf8; color: #0f172a; font-size: 16px; font-weight: 700; cursor: pointer; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 16px; margin-top: 16px; line-height: 1.6; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 16px; margin-top: 16px; line-height: 1.65; }
     .card h3 { margin: 0 0 10px 0; color: #38bdf8; }
     .card p { margin: 6px 0; }
-    .card ul { margin: 6px 0 6px 20px; padding: 0; }
+    .card ul, .card ol { margin: 6px 0 8px 22px; padding: 0; }
+    .card code { background: #0f172a; padding: 2px 6px; border-radius: 4px; font-size: 0.92em; }
     .error { border-color: #ef4444; color: #fca5a5; }
   </style>
 </head>
@@ -24,15 +25,14 @@
 
   <label for="goal"><strong>Goal</strong></label>
   <textarea id="goal" placeholder="e.g. Compare cloud GPU providers for agent hosting"></textarea>
-  <button id="runBtn">Run Agent Network</button>
+  <button id="runBtn" type="button">Run Agent Network</button>
 
   <div id="output">
     <div class="card"><h3>Execution Trace</h3>Ready.</div>
   </div>
 
   <script type="module">
-    import { runAgentNetwork } from "./runtime.js";
-
+    const WORKER_URL = "https://agentic-worker.pdaulat791.workers.dev/";
     const runBtn = document.getElementById("runBtn");
     const goalEl = document.getElementById("goal");
     const output = document.getElementById("output");
@@ -47,30 +47,111 @@
 
     function formatInline(text) {
       return escapeHtml(text)
-        .replace(/\*\*(.+?)\*\*/g, "<strong></strong>")
-        .replace(/([^]+)/g, "<code></code>");
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/(^|[^*])\*(?!\*)([^*]+)\*(?!\*)/g, "$1<em>$2</em>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
     }
 
     function renderMarkdown(raw) {
-      const lines = String(raw || "").split(/\r?\n/);
+      const normalized = String(raw || "").replace(/\\n/g, "\n");
+      const lines = normalized.split(/\r?\n/);
       let html = "";
-      let inList = false;
+      let
+
+
+
+
+$env:Path += ";C:\Program Files\Git\cmd"
+cd C:\Users\v\Desktop\agentic-platform
+
+@'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Agent Web Platform</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 860px; margin: 36px auto; padding: 20px; }
+    h1 { margin-bottom: 6px; }
+    p.sub { color: #94a3b8; margin-top: 0; }
+    textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 15px; box-sizing: border-box; }
+    button { margin-top: 12px; width: 100%; padding: 12px; border: none; border-radius: 8px; background: #38bdf8; color: #0f172a; font-size: 16px; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 16px; margin-top: 16px; line-height: 1.65; }
+    .card h3 { margin: 0 0 10px 0; color: #38bdf8; }
+    .card p { margin: 6px 0; }
+    .card ul, .card ol { margin: 6px 0 8px 22px; padding: 0; }
+    .card code { background: #0f172a; padding: 2px 6px; border-radius: 4px; font-size: 0.92em; }
+    .error { border-color: #ef4444; color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <h1>Multi-Agent Web Platform</h1>
+  <p class="sub">Planner → Researcher → Reviewer (Powered by Gemini + Cloudflare Worker)</p>
+
+  <label for="goal"><strong>Goal</strong></label>
+  <textarea id="goal" placeholder="e.g. Compare cloud GPU providers for agent hosting"></textarea>
+  <button id="runBtn" type="button">Run Agent Network</button>
+
+  <div id="output">
+    <div class="card"><h3>Execution Trace</h3>Ready.</div>
+  </div>
+
+  <script type="module">
+    const WORKER_URL = "https://agentic-worker.pdaulat791.workers.dev/";
+    const runBtn = document.getElementById("runBtn");
+    const goalEl = document.getElementById("goal");
+    const output = document.getElementById("output");
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatInline(text) {
+      return escapeHtml(text)
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/(^|[^*])\*(?!\*)([^*]+)\*(?!\*)/g, "$1<em>$2</em>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+    }
+
+    function renderMarkdown(raw) {
+      const normalized = String(raw || "").replace(/\\n/g, "\n");
+      const lines = normalized.split(/\r?\n/);
+      let html = "";
+      let listType = null;
+
+      const closeList = () => {
+        if (listType) {
+          html += listType === "ol" ? "</ol>" : "</ul>";
+          listType = null;
+        }
+      };
 
       for (const line of lines) {
         const trimmed = line.trim();
         if (!trimmed) {
-          if (inList) { html += "</ul>"; inList = false; }
+          closeList();
           continue;
         }
-        if (/^[-*]\s+/.test(trimmed)) {
-          if (!inList) { html += "<ul>"; inList = true; }
-          html += <li></li>;
+        const ulMatch = trimmed.match(/^[-*]\s+(.*)$/);
+        const olMatch = trimmed.match(/^\d+\.\s+(.*)$/);
+        if (ulMatch) {
+          if (listType !== "ul") { closeList(); html += "<ul>"; listType = "ul"; }
+          html += `<li>${formatInline(ulMatch[1])}</li>`;
+        } else if (olMatch) {
+          if (listType !== "ol") { closeList(); html += "<ol>"; listType = "ol"; }
+          html += `<li>${formatInline(olMatch[1])}</li>`;
         } else {
-          if (inList) { html += "</ul>"; inList = false; }
-          html += <p></p>;
+          closeList();
+          html += `<p>${formatInline(trimmed)}</p>`;
         }
       }
-      if (inList) html += "</ul>";
+      closeList();
       return html || "<p>No output</p>";
     }
 
@@ -86,12 +167,19 @@
       output.innerHTML = '<div class="card"><h3>Execution Trace</h3>Running Planner → Researcher → Reviewer...</div>';
 
       try {
-        const data = await runAgentNetwork(prompt);
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
         output.innerHTML = "";
         const sections = [
           ["Planner", data.plan],
           ["Researcher", data.research],
-          ["Reviewer", data.review],
+          ["Reviewer", data.review]
         ];
         for (const [title, text] of sections) {
           const card = document.createElement("div");
@@ -123,4 +211,3 @@
   </script>
 </body>
 </html>
-
